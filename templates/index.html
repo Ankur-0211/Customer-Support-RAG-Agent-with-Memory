@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GigaCorp Support Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="layout">
+       <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-icon">🤖</div>
+                    <div>
+                        <div class="brand-title">RAG based Support</div>
+                        <div class="brand-subtitle">Assistant</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="new-chat-btn" id="newChatBtn">+ NEW CHAT</button>
+        </aside>
+
+        <main class="main">
+            <header class="main-header">
+                <h1>Consumer Support Assistant</h1>
+                <p class="subtitle">Ask about shipping, returns, business hours, or service tiers.</p>
+            </header>
+
+            <div class="chat-area" id="chatArea">
+                <div class="empty-state" id="emptyState">
+                    <div class="suggestion-box">
+                        <div class="suggestion-title">Try asking:</div>
+                        <div class="suggestion-buttons">
+                            <button class="suggestion-btn" data-question="Do you ship to India?">Do you ship to India?</button>
+                            <button class="suggestion-btn" data-question="How long do I have to return an item?">How long do I have to return an item?</button>
+                            <button class="suggestion-btn" data-question="What's included in the Premium tier?">What's included in the Premium tier?</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-bar">
+                <div class="input-row">
+                    <textarea id="messageInput" placeholder="Type your question..." rows="1" maxlength="2000"></textarea>
+                    <button class="send-btn" id="sendBtn">➤</button>
+                </div>
+                <div class="input-footer">
+                    <div class="input-icons">
+                        <span title="Not available in this demo">📎</span>
+                        <span title="Not available in this demo">&lt;/&gt;</span>
+                        <span title="Not available in this demo">🖼</span>
+                    </div>
+                    <div class="token-counter" id="tokenCounter">0 / 2000</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
