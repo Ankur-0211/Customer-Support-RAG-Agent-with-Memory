@@ -3,6 +3,10 @@ Central config loader. Reads environment variables once and exposes
 typed settings used across ingestion, retrieval, and the chain.
 """
 import os
+# Windows-only fix: FAISS and PyTorch/MKL can each bundle their own OpenMP
+# runtime, causing "OMP: Error #15" on import. Harmless workaround for local
+# dev; not needed on Linux (e.g. Streamlit Community Cloud deployment).
+os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 from dotenv import load_dotenv
 
 load_dotenv()
