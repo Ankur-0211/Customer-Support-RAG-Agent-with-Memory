@@ -102,8 +102,15 @@ class RagChain:
             return ChainResponse(answer=clean_answer, citations=citations)
 
         except Exception as e:
-            error_msg = (
-                "Sorry, something went wrong answering that question. Please try again."
-            )
+            error_str = str(e).lower()
+            if "quota" in error_str or "rate limit" in error_str or "429" in error_str:
+                error_msg = (
+                    "I'm getting a lot of requests right now and hit a rate limit. "
+                    "Please wait a moment and try again."
+                )
+            else:
+                error_msg = (
+                    "Sorry, something went wrong answering that question. Please try again."
+                )
             print(f"[chain] ERROR: {e}")
             return ChainResponse(answer=error_msg, citations=[])
